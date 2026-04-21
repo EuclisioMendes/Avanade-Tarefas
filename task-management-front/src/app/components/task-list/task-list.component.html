@@ -1,0 +1,37 @@
+<div class="glass-panel">
+  <div class="actions-header">
+    <div class="filters">
+      <button [class.active-filter]="statusFilter === 'All'" (click)="setFilter('All')" class="filter-btn">Todas</button>
+      <button [class.active-filter]="statusFilter === 'Pendente'" (click)="setFilter('Pendente')" class="filter-btn">Pendentes</button>
+      <button [class.active-filter]="statusFilter === 'Concluída'" (click)="setFilter('Concluída')" class="filter-btn">Concluídas</button>
+    </div>
+    <a routerLink="/tasks/new" class="btn btn-primary">Nova Tarefa +</a>
+  </div>
+
+  <div class="task-grid" *ngIf="filteredTasks.length > 0; else noTasks">
+    <div class="task-card" *ngFor="let task of filteredTasks">
+      <div class="task-info">
+        <h3 [class.completed-title]="task.status === 'Concluída'">{{ task.title }}</h3>
+        <p>{{ task.description }}</p>
+        <span class="badge" [ngClass]="task.status === 'Pendente' ? 'badge-pending' : 'badge-completed'">
+          {{ task.status }}
+        </span>
+        <small class="date">Criada em: {{ task.createdAt | date:'dd/MM/yyyy HH:mm' }}</small>
+      </div>
+      <div class="task-actions">
+        <button (click)="toggleStatus(task)" class="btn btn-status" [title]="task.status === 'Pendente' ? 'Marcar como Concluída' : 'Marcar como Pendente'">
+          <span *ngIf="task.status === 'Pendente'">✔</span>
+          <span *ngIf="task.status === 'Concluída'">↩</span>
+        </button>
+        <a [routerLink]="['/tasks/edit', task.id]" class="btn btn-edit">✏️</a>
+        <button (click)="deleteTask(task.id)" class="btn btn-danger">❌</button>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #noTasks>
+    <div class="empty-state">
+      <p>Nenhuma tarefa encontrada.</p>
+    </div>
+  </ng-template>
+</div>
